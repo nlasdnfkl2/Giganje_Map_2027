@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>전국 교육청 채용공고 바로가기 // 0~17</title>
+  <meta name="theme-color" content="#FFDE00">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #F5F5F0;
+      --paper: #FFFFFF;
+      --paper-soft: #F7F7F2;
+      --yellow: #FFDE00;
+      --yellow-soft: #FFF5B0;
+      --nk-gray: #C8C8C4;
+      --border-prov: #7D7D74;
+      --border-metro: #96968E;
+      --black: #000000;
+      --red-soft: #FEE2E2;
+      --red-line: #DC2626;
+      --red-text: #7F1D1D;
+      --border-lg: 4px solid #000000;
+      --border-md: 3px solid #000000;
+      --shadow-sm: 4px 4px 0 #000000;
+      --shadow-md: 6px 6px 0 #000000;
+      --shadow-lg: 8px 8px 0 #000000;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#000000 1.05px, transparent 1.05px);
+      background-size: 18px 18px;
+      color: var(--black);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(44px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    :where(a, button, [tabindex="0"]):focus-visible {
+      outline: 3px solid #000000;
+      outline-offset: 2px;
+    }
+
+    @keyframes neoEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes neoScanSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
+    }
+
+    @keyframes neoPopIn {
+      from { opacity: 0; transform: translate(-2px, -3px); }
+      to { opacity: 1; transform: translate(0, 0); }
+    }
+
+    @keyframes ulleungZoomPop {
+      0% { transform: scale(1); }
+      55% { transform: scale(2.22); }
+      100% { transform: scale(2.0); }
+    }
+
+    @keyframes dokdoZoomPop {
+      0% { transform: scale(1); }
+      55% { transform: scale(2.72); }
+      100% { transform: scale(2.45); }
+    }
+
+    @keyframes cardFlash {
+      0%, 100% { box-shadow: var(--shadow-sm); transform: translate(0, 0); }
+      25%, 70% { box-shadow: 8px 8px 0 #000000; transform: translate(-3px, -3px); background: var(--yellow-soft); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .page-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: neoEnter 0.34s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    }
+
+    /* 상단 헤더 */
+    .hero-header {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--yellow);
+      background-image: radial-gradient(#000000 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: var(--border-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 32%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .hero-header:hover::after {
+      animation: neoScanSweep 0.78s ease;
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: var(--black);
+      color: var(--yellow);
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 var(--paper);
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      margin: 10px 0 2px;
+      font-size: clamp(1.38rem, 3.8vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .creator-chip {
+      background: var(--paper);
+      color: var(--black);
+      border: var(--border-md);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 공용 네오 버튼 */
+    .neo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border: var(--border-md);
+      box-shadow: var(--shadow-md);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease, color 0.1s ease;
+    }
+
+    .neo-btn.black {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    .neo-btn.white {
+      background: var(--paper);
+      color: var(--black);
+    }
+
+    .neo-btn.yellow {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .neo-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 #000000;
+    }
+
+    .neo-btn.black:hover {
+      background: var(--paper);
+      color: var(--black);
+    }
+
+    .neo-btn.white:hover {
+      background: var(--yellow);
+    }
+
+    .neo-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .neo-btn.sm {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .neo-btn.sm:hover {
+      box-shadow: 6px 6px 0 #000000;
+    }
+
+    .neo-btn.sm:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #000000;
+    }
+
+    /* 경고 배너 (팝업 차단 안내 전용) */
+    .warn-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 4px solid var(--red-line);
+      box-shadow: var(--shadow-md);
+      color: var(--red-text);
+      padding: 12px 15px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.5;
+      animation: neoPopIn 0.2s ease both;
+    }
+
+    .warn-banner.is-show {
+      display: block;
+    }
+
+    /* 메인 한반도 지도 카드 */
+    .map-panel {
+      position: relative;
+      z-index: 20;
+      background: var(--paper);
+      border: var(--border-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: neoEnter 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) 0.05s both;
+    }
+
+    .panel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: var(--border-md);
+      padding-bottom: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border: 2px solid #000000;
+      background: var(--paper-soft);
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border: 2px solid #000000;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch.yellow { background: var(--yellow); }
+    .swatch.white { background: var(--paper); }
+    .swatch.gray { background: var(--nk-gray); }
+
+    .legend-line {
+      width: 15px;
+      height: 0;
+      border-top: 2px solid var(--border-prov);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hover-readout {
+      background: var(--yellow-soft);
+      border: var(--border-md);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 900;
+      min-height: 40px;
+    }
+
+    .hover-readout-sub {
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .map-stage-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background-color: var(--paper-soft);
+      background-image: radial-gradient(#000000 0.9px, transparent 0.9px);
+      background-size: 16px 16px;
+      border: var(--border-md);
+      padding: 14px 10px;
+      overflow: hidden;
+    }
+
+    .korea-map-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 672 / 904;
+      user-select: none;
+    }
+
+    .korea-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* 울릉도·독도 인터랙션 및 경북 연결선 */
+    .island-link-line {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.2;
+      stroke-dasharray: 6 5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, stroke-width 0.16s ease;
+    }
+
+    .island-link-line.is-hint {
+      opacity: 0.45;
+    }
+
+    .island-link-line.is-active {
+      opacity: 1;
+      stroke-width: 3;
+    }
+
+    .island-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .island-zoom-inner {
+      --island-scale: 1;
+      transform: scale(var(--island-scale));
+      transition: transform 0.14s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    .island-land {
+      fill: #FFFFFF;
+      stroke: #000000;
+      stroke-linejoin: miter;
+      vector-effect: non-scaling-stroke;
+      transition: fill 0.12s ease;
+    }
+
+    .island-node.is-linked-hover .island-land {
+      fill: var(--yellow-soft);
+    }
+
+    .island-node.is-near .island-land,
+    .island-node:hover .island-land,
+    .island-node:focus-visible .island-land,
+    .island-node.is-selected .island-land {
+      fill: var(--yellow);
+    }
+
+    .island-node[data-island="ulleung"].is-selected .island-zoom-inner {
+      animation: ulleungZoomPop 0.26s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    }
+
+    .island-node[data-island="dokdo"].is-selected .island-zoom-inner {
+      animation: dokdoZoomPop 0.26s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    }
+
+    .island-label {
+      font-family: "Pretendard Variable", Pretendard, sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      fill: #000000;
+      text-anchor: middle;
+      pointer-events: none;
+      letter-spacing: -0.02em;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .island-node.is-near .island-label,
+    .island-node.is-selected .island-label {
+      transform: translateY(8px);
+    }
+
+    .island-node:focus-visible .island-focus-ring {
+      opacity: 1;
+    }
+
+    .island-focus-ring {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.5;
+      stroke-dasharray: 4 3;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 지도 위 교육청 버튼 */
+    .map-node {
+      --node-scale: 1;
+      position: absolute;
+      transform: translate(-50%, -50%) scale(var(--node-scale));
+      transform-origin: center center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 7px;
+      background: var(--paper);
+      color: var(--black);
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+      font-family: inherit;
+      font-size: clamp(9.5px, 1.55vw, 12.5px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      z-index: 3;
+      transition: transform 0.11s cubic-bezier(0.2, 0.85, 0.25, 1), background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .map-node.is-narrow {
+      padding: 3px 6px;
+      font-size: clamp(9px, 1.35vw, 11.5px);
+      box-shadow: 4px 4px 0 #000000;
+      z-index: 6;
+    }
+
+    .map-node.has-multi {
+      background: var(--yellow);
+    }
+
+    .map-node.is-near,
+    .map-node.is-linked-hover,
+    .map-node:hover,
+    .map-node:focus-visible {
+      background: var(--yellow);
+      box-shadow: 6px 6px 0 #000000;
+    }
+
+    .map-node.is-linked-hover {
+      z-index: 35 !important;
+    }
+
+    .map-node.is-pinned {
+      background: var(--black);
+      color: var(--yellow);
+      box-shadow: 7px 7px 0 #000000;
+      z-index: 60 !important;
+    }
+
+    .map-node-num {
+      font-size: 0.78em;
+      font-weight: 900;
+      opacity: 0.82;
+    }
+
+    .map-node-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 0.68em;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .map-node.is-pinned .map-node-badge {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    /* 다중 링크 및 울릉도·독도(경북) 팝오버 */
+    .region-popover {
+      position: absolute;
+      z-index: 80;
+      min-width: 228px;
+      max-width: 290px;
+      background: var(--paper);
+      border: 4px solid #000000;
+      box-shadow: 8px 8px 0 #000000;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      animation: neoPopIn 0.16s ease both;
+    }
+
+    .region-popover.is-open {
+      display: flex;
+    }
+
+    .popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 3px solid #000000;
+      padding-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      word-break: keep-all;
+    }
+
+    .popover-note {
+      display: none;
+      background: var(--yellow-soft);
+      border: 2px solid #000000;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .popover-note.is-show {
+      display: block;
+    }
+
+    .popover-close {
+      background: var(--black);
+      color: var(--yellow);
+      border: 2px solid #000000;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .popover-close:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .popover-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .popover-links .neo-btn {
+      white-space: normal;
+      word-break: keep-all;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* 전체 목록 그리드 */
+    .list-panel {
+      position: relative;
+      z-index: 10;
+      background: var(--paper);
+      border: var(--border-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: neoEnter 0.44s cubic-bezier(0.2, 0.9, 0.25, 1) 0.1s both;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .directory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-panel, .list-panel {
+        padding: 12px;
+      }
+      .map-stage-wrap {
+        padding: 8px 4px;
+      }
+    }
+
+    .dir-card {
+      position: relative;
+      z-index: 1;
+      background: var(--paper);
+      border: var(--border-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .dir-card:hover,
+    .dir-card.is-dd-open,
+    .dir-card.is-linked-selected {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dir-card.is-linked-selected .dir-card-head {
+      background: var(--yellow);
+    }
+
+    .dir-card.is-flash {
+      animation: cardFlash 0.9s ease 2;
+    }
+
+    .dir-card.is-dd-open {
+      z-index: 50;
+    }
+
+    .dir-card-head {
+      background: var(--paper-soft);
+      border-bottom: var(--border-md);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .dir-card.is-accent .dir-card-head {
+      background: var(--yellow);
+    }
+
+    .dir-count {
+      background: var(--black);
+      color: var(--yellow);
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .dir-card-body {
+      padding: 9px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .dir-subnote {
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #333330;
+    }
+
+    .dir-link {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--paper);
+      color: var(--black);
+      border: 3px solid #000000;
+      box-shadow: 3px 3px 0 #000000;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
+    }
+
+    .dir-link:hover {
+      background: var(--yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #000000;
+    }
+
+    .dir-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000000;
+    }
+
+    /* 목록 카드 내 다중 링크 드롭다운 */
+    .dir-dropdown {
+      position: relative;
+      width: 100%;
+    }
+
+    .dir-dd-trigger {
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--paper);
+    }
+
+    .dir-dd-trigger[aria-expanded="true"] {
+      background: var(--black);
+      color: var(--yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #000000;
+    }
+
+    .dd-arrow {
+      display: inline-block;
+      font-size: 0.72em;
+      line-height: 1;
+      transition: transform 0.14s ease;
+    }
+
+    .dir-dd-trigger[aria-expanded="true"] .dd-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dir-dd-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--paper);
+      border: 3px solid #000000;
+      box-shadow: 6px 6px 0 #000000;
+      padding: 8px;
+      animation: neoPopIn 0.15s ease both;
+    }
+
+    .dir-dd-menu.is-open {
+      display: flex;
+    }
+
+    .dir-dd-item {
+      width: 100%;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--paper-soft);
+      color: var(--black);
+      border: 2.5px solid #000000;
+      box-shadow: 2px 2px 0 #000000;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1.25;
+      text-align: left;
+      word-break: keep-all;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease;
+    }
+
+    .dir-dd-item:hover {
+      background: var(--yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #000000;
+    }
+
+    .dir-dd-item:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #000000;
+    }
+
+    .dir-dd-all {
+      background: var(--yellow);
+      justify-content: center;
+      text-align: center;
+      border-top-width: 2.5px;
+      margin-top: 2px;
+    }
+
+    .dir-dd-all:hover {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    /* 푸터 (제작자 정보) */
+    .site-footer {
+      background: var(--yellow);
+      border: var(--border-lg);
+      box-shadow: var(--shadow-md);
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .footer-meta {
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    @media print {
+      .hero-actions, .warn-banner, .region-popover, .dir-dd-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div>
+          <span class="brand-tag">TEACHER RECRUITMENT // 0 - 17</span>
+          <h1 class="hero-title">전국 교육청 채용공고 바로가기</h1>
+          <p class="hero-sub">공공채용(공동) 및 전국 17개 시·도교육청 기간제·채용 게시판 연결 페이지</p>
+        </div>
+        <span class="creator-chip">제작: 문태양 (nlasdnfkl2)</span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="neo-btn black" id="openAllBtn">전체 21개 링크 한 번에 열기</button>
+        <a class="neo-btn white" id="commonTopLink" href="https://gojobs.go.kr/apmList.do?searchEmpmnsecode=e10" target="_blank" rel="noopener noreferrer">0. 공동 · 나라일터 바로가기</a>
+      </div>
+    </header>
+
+    <div class="warn-banner" id="popupWarnBanner" role="alert" aria-live="polite"></div>
+
+    <section class="map-panel" aria-label="한반도 지도 바로가기">
+      <div class="panel-bar">
+        <h2 class="panel-title">한반도 지도 배치 (1 ~ 17)</h2>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch yellow"></span>링크 2개 · 강조</span>
+          <span class="legend-item"><span class="swatch white"></span>링크 1개</span>
+          <span class="legend-item"><span class="swatch gray"></span>북한 (대상 외)</span>
+          <span class="legend-item"><span class="legend-line"></span>시·도 경계</span>
+        </div>
+      </div>
+
+      <div class="hover-readout" id="hoverReadout">
+        <span id="hoverReadoutTitle">좁은 도시·울릉도·독도에 마우스를 가까이 대면 확대됩니다.</span>
+        <span class="hover-readout-sub" id="hoverReadoutSub">울릉도·독도 클릭 시 확대 및 경북 선택 · 인천·광주·세종은 링크 선택</span>
+      </div>
+
+      <div class="map-stage-wrap">
+        <div class="korea-map-stage" id="koreaMapStage">
+          <svg class="korea-svg" id="koreaSvg" viewBox="24 24 672 904" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="북한은 회색 경계만 표시하고 남한 시·도 경계와 제주도, 울릉도, 독도 위에 교육청 버튼을 배치한 한반도 지도">
+            <defs>
+              <clipPath id="skLandClip">
+                <path d="M212,507 L245,498 L274,464 L302,455 L360,451 L393,430 L409,473 L434,503 L458,529 L475,572 L475,615 L489,646 L475,696 L458,726 L442,735 L409,726 L393,752 L352,752 L337,763 L302,784 L274,773 L241,799 L225,760 L229,713 L237,681 L249,653 L237,623 L206,588 L249,569 L249,550 L245,528 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- 두꺼운 불투명 검정색 하드 섀도 레이어 (울릉도·독도는 개별 확대 그룹 내부로 이동) -->
+            <g transform="translate(10, 10)" fill="#000000" stroke="#000000" stroke-width="4" stroke-linejoin="miter">
+              <path d="M56,309 L114,266 L179,240 L245,189 L270,154 L325,165 L368,137 L415,126 L458,120 L507,103 L516,56 L552,85 L581,111 L548,129 L507,154 L499,215 L458,249 L434,275 L376,309 L327,326 L311,378 L352,404 L393,430 L360,451 L302,455 L274,464 L245,498 L212,507 L170,492 L138,503 L89,473 L122,447 L147,421 L154,370 L145,342 L97,340 Z"/>
+              <path d="M212,507 L245,498 L274,464 L302,455 L360,451 L393,430 L409,473 L434,503 L458,529 L475,572 L475,615 L489,646 L475,696 L458,726 L442,735 L409,726 L393,752 L352,752 L337,763 L302,784 L274,773 L241,799 L225,760 L229,713 L237,681 L249,653 L237,623 L206,588 L249,569 L249,550 L245,528 Z"/>
+              <path d="M200,884 L224,866 L266,862 L292,876 L278,895 L234,900 L204,894 Z"/>
+            </g>
+
+            <!-- 북한 (경계만 그리고 회색 처리) -->
+            <path d="M56,309 L114,266 L179,240 L245,189 L270,154 L325,165 L368,137 L415,126 L458,120 L507,103 L516,56 L552,85 L581,111 L548,129 L507,154 L499,215 L458,249 L434,275 L376,309 L327,326 L311,378 L352,404 L393,430 L360,451 L302,455 L274,464 L245,498 L212,507 L170,492 L138,503 L89,473 L122,447 L147,421 L154,370 L145,342 L97,340 Z"
+                  fill="#C8C8C4" stroke="#000000" stroke-width="5" stroke-linejoin="miter"/>
+
+            <!-- 남한 본토 바탕 -->
+            <path d="M212,507 L245,498 L274,464 L302,455 L360,451 L393,430 L409,473 L434,503 L458,529 L475,572 L475,615 L489,646 L475,696 L458,726 L442,735 L409,726 L393,752 L352,752 L337,763 L302,784 L274,773 L241,799 L225,760 L229,713 L237,681 L249,653 L237,623 L206,588 L249,569 L249,550 L245,528 Z"
+                  fill="#FFFFFF" stroke="none"/>
+
+            <!-- 남한 시·도 경계 (외곽선 내부로 클리핑하여 절제되게 표현) -->
+            <g clip-path="url(#skLandClip)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <!-- 도 간 경계 (얇은 회색 실선) -->
+              <g stroke="#7D7D74" stroke-width="1.8">
+                <path d="M318,450 L322,476 L338,498 L346,524 L340,546"/>
+                <path d="M340,546 L362,542 L382,538 L414,540 L442,546 L472,548"/>
+                <path d="M244,570 L272,572 L294,570 L316,564 L334,556 L340,546"/>
+                <path d="M382,538 L394,562 L388,588 L368,616 L350,646"/>
+                <path d="M294,570 L304,579"/>
+                <path d="M309,608 L310,621"/>
+                <path d="M314,649 L318,652"/>
+                <path d="M234,660 L268,654 L318,652 L350,646"/>
+                <path d="M350,646 L356,662 L352,678 L342,692 L326,704"/>
+                <path d="M220,706 L254,700 L292,698 L326,704"/>
+                <path d="M326,704 L334,728 L340,768"/>
+                <path d="M352,678 L382,682 L416,682 L454,674"/>
+              </g>
+
+              <!-- 특별·광역시 경계 (더 얇은 회색 점선) -->
+              <g stroke="#96968E" stroke-width="1.4" stroke-dasharray="4 3">
+                <path d="M268,494 L282,486 L302,488 L308,504 L296,516 L274,515 Z"/>
+                <path d="M224,500 L252,508 L258,538 L244,546"/>
+                <path d="M296,580 L316,578 L326,592 L322,608 L300,608 L294,594 Z"/>
+                <path d="M298,622 L324,620 L332,634 L324,650 L300,648 L294,634 Z"/>
+                <path d="M244,710 L272,708 L280,722 L272,734 L248,732 L242,720 Z"/>
+                <path d="M392,648 L418,646 L426,662 L420,678 L394,678 L386,664 Z"/>
+                <path d="M454,674 L488,670 M454,674 L448,696 L456,699 L482,704"/>
+                <path d="M456,699 L440,710 L430,722 L430,740"/>
+              </g>
+            </g>
+
+            <!-- 남한 본토 외곽선 -->
+            <path d="M212,507 L245,498 L274,464 L302,455 L360,451 L393,430 L409,473 L434,503 L458,529 L475,572 L475,615 L489,646 L475,696 L458,726 L442,735 L409,726 L393,752 L352,752 L337,763 L302,784 L274,773 L241,799 L225,760 L229,713 L237,681 L249,653 L237,623 L206,588 L249,569 L249,550 L245,528 Z"
+                  fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="miter"/>
+
+            <!-- 제주도 -->
+            <path d="M200,884 L224,866 L266,862 L292,876 L278,895 L234,900 L204,894 Z"
+                  fill="#FFFFFF" stroke="#000000" stroke-width="5" stroke-linejoin="miter"/>
+
+            <!-- 휴전선(경계) 강조 -->
+            <path d="M212,507 L245,498 L274,464 L302,455 L360,451 L393,430"
+                  fill="none" stroke="#000000" stroke-width="6" stroke-linejoin="miter"/>
+
+            <!-- 울릉도·독도 ↔ 15 경북 연결선 (호버·선택 시 표시) -->
+            <line id="ulleungLinkLine" class="island-link-line" x1="426" y1="606" x2="596" y2="526"/>
+            <polyline id="dokdoLinkLine" class="island-link-line" points="426,606 596,526 648,539"/>
+
+            <!-- 울릉도 & 독도 (클릭 시 확대 + 경북 선택 처리) -->
+            <g class="island-node" id="islandUlleung" data-island="ulleung" role="button" tabindex="0" aria-label="울릉도 클릭 시 확대 및 경상북도교육청 선택" transform="translate(596, 526)">
+              <rect x="-23" y="-22" width="46" height="54" fill="transparent"/>
+              <rect class="island-focus-ring" x="-22" y="-20" width="44" height="40"/>
+              <g class="island-zoom-inner">
+                <path d="M-12,-4 L2,-10 L12,0 L1,10 Z" transform="translate(5, 5)" fill="#000000"/>
+                <path class="island-land" d="M-12,-4 L2,-10 L12,0 L1,10 Z" stroke-width="4"/>
+              </g>
+              <text class="island-label" x="0" y="29">울릉도</text>
+            </g>
+
+            <g class="island-node" id="islandDokdo" data-island="dokdo" role="button" tabindex="0" aria-label="독도 클릭 시 확대 및 경상북도교육청 선택" transform="translate(648, 539)">
+              <rect x="-22" y="-22" width="44" height="54" fill="transparent"/>
+              <rect class="island-focus-ring" x="-18" y="-18" width="36" height="36"/>
+              <g class="island-zoom-inner">
+                <rect x="-6" y="-5" width="12" height="10" transform="translate(4, 4)" fill="#000000"/>
+                <rect class="island-land" x="-6" y="-5" width="12" height="10" stroke-width="3.5"/>
+              </g>
+              <text class="island-label" x="0" y="25">독도</text>
+            </g>
+          </svg>
+
+          <!-- 다중 링크 지역 및 울릉도·독도(경북) 선택 팝오버 -->
+          <div class="region-popover" id="regionPopover" role="dialog" aria-label="지역 세부 링크 선택">
+            <div class="popover-head">
+              <span id="popoverTitle"></span>
+              <button type="button" class="popover-close" id="popoverCloseBtn">닫기</button>
+            </div>
+            <div class="popover-note" id="popoverNote"></div>
+            <div class="popover-links" id="popoverLinks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-panel" aria-label="전체 링크 목록">
+      <div class="panel-bar">
+        <h2 class="panel-title">전체 바로가기 목록 (0 ~ 17)</h2>
+        <span class="hover-readout-sub">총 18개 항목 · 21개 링크</span>
+      </div>
+      <div class="directory-grid" id="directoryGrid"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>제작자: 문태양 (GitHub: nlasdnfkl2)</span>
+      <span class="footer-meta">전국 시·도교육청 채용공고 링크 모음 · 2026 · 모든 링크는 새 탭으로 열립니다.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VB_X = 24;
+      const VB_Y = 24;
+      const VB_W = 672;
+      const VB_H = 904;
+
+      const COMMON_ENTRY = {
+        id: '0',
+        num: '0',
+        short: '공동',
+        name: '공동 (나라일터)',
+        links: [
+          { label: '나라일터 열기', url: 'https://gojobs.go.kr/apmList.do?searchEmpmnsecode=e10' }
+        ]
+      };
+
+      const REGIONS = [
+        {
+          id: '1', num: '1', short: '서울', name: '서울특별시교육청',
+          x: 288, y: 502, narrow: true,
+          links: [
+            { label: '채용정보 열기', url: 'https://work.sen.go.kr/work/search/recInfo/BD_selectSrchRecInfo.do?q_srchType=rcrtTtl&q_srchText=&q_currPage=1' }
+          ]
+        },
+        {
+          id: '2', num: '2', short: '부산', name: '부산광역시교육청',
+          x: 448, y: 730, narrow: true,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=30367&bbsId=2364' }
+          ]
+        },
+        {
+          id: '3', num: '3', short: '대구', name: '대구광역시교육청',
+          x: 408, y: 662, narrow: true,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.dge.go.kr/edupool/hm/job/selectJobOfferList.do?mi=8962' }
+          ]
+        },
+        {
+          id: '4', num: '4', short: '인천', name: '인천광역시교육청',
+          x: 214, y: 526, narrow: true,
+          links: [
+            { label: '공고', url: 'https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10997&bbsId=1981' },
+            { label: '사전공개 계획', url: 'https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10996&bbsId=1774' }
+          ]
+        },
+        {
+          id: '5', num: '5', short: '광주', name: '광주광역시교육청',
+          x: 262, y: 720, narrow: true,
+          links: [
+            { label: '인력풀', url: 'https://giganje.gen.go.kr/site/?siteNo=05' },
+            { label: '교육청 채용정보', url: 'https://www.jge.go.kr/jgemain/na/ntt/selectNttList.do?mi=2102&bbsId=1103' }
+          ]
+        },
+        {
+          id: '6', num: '6', short: '대전', name: '대전광역시교육청',
+          x: 314, y: 634, narrow: true,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.dje.go.kr/boardCnts/list.do?boardID=54&m=030202&s=dje' }
+          ]
+        },
+        {
+          id: '7', num: '7', short: '울산', name: '울산광역시교육청',
+          x: 476, y: 686, narrow: true,
+          links: [
+            { label: '채용공고 열기', url: 'https://use.go.kr/job/user/jobpost/BD_selectJobPostList.do' }
+          ]
+        },
+        {
+          id: '8', num: '8', short: '세종', name: '세종특별자치시교육청',
+          x: 309, y: 594, narrow: true,
+          links: [
+            { label: '교육청 구인공고', url: 'https://www.sje.go.kr/sje/na/ntt/selectNttList.do?mi=52132&bbsId=108' },
+            { label: '세종시 일자리지원센터 공고', url: 'https://www.sejong.go.kr/prog/recruit/job/sub01_02/T1/list.do' }
+          ]
+        },
+        {
+          id: '9', num: '9', short: '경기', name: '경기도교육청',
+          x: 312, y: 548, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://job.gg.go.kr/pblcEmpmn/list.do' }
+          ]
+        },
+        {
+          id: '10', num: '10', short: '강원', name: '강원특별자치도교육청',
+          x: 386, y: 494, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.gwe.go.kr/main/bbs/list.do?key=bTIzMDcyMTA1ODU2MzM=&bbsCtgrySn=25' }
+          ]
+        },
+        {
+          id: '11', num: '11', short: '충북', name: '충청북도교육청',
+          x: 364, y: 566, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.cbe.go.kr/mpool/na/ntt/selectNttList.do?mi=12127&bbsId=1091' }
+          ]
+        },
+        {
+          id: '12', num: '12', short: '충남', name: '충청남도교육청',
+          x: 242, y: 608, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.cne.go.kr/apply/list.do?s=cne&m=032101' }
+          ]
+        },
+        {
+          id: '13', num: '13', short: '전북', name: '전북특별자치도교육청',
+          x: 292, y: 676, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.jbe.go.kr/pool/board/list.jbe?boardId=BBS_0000130&menuCd=DOM_000001601002000000&contentsSid=85&cpath=%2Fpool' }
+          ]
+        },
+        {
+          id: '14', num: '14', short: '전남', name: '전라남도교육청',
+          x: 280, y: 768, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.jge.go.kr/main/na/ntt/selectNttList.do?mi=265&bbsId=117' }
+          ]
+        },
+        {
+          id: '15', num: '15', short: '경북', name: '경상북도교육청',
+          x: 426, y: 606, narrow: false,
+          subnote: '울릉도·독도 관할 포함',
+          links: [
+            { label: '채용공고 열기', url: 'https://www.gbe.kr/main/na/ntt/selectNttList.do?mi=3626&bbsId=1887' }
+          ]
+        },
+        {
+          id: '16', num: '16', short: '경남', name: '경상남도교육청',
+          x: 376, y: 718, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.gne.go.kr/works/user/recruitment/BD_recruitmentList.do?q_searchKey=1001&q_searchVal=%ED%95%99%EA%B5%90&q_searchStartDt=&q_searchEndDt=&regionSearch=&regionDetailSearch=&jobSearch=&jobDetailSearch=' }
+          ]
+        },
+        {
+          id: '17', num: '17', short: '제주', name: '제주특별자치도교육청',
+          x: 246, y: 880, narrow: false,
+          links: [
+            { label: '채용공고 열기', url: 'https://www.jje.go.kr/board/list.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&contentsSid=3708&cpath=' }
+          ]
+        }
+      ];
+
+      const ISLANDS = [
+        {
+          key: 'ulleung',
+          label: '울릉도',
+          regionId: '15',
+          x: 596,
+          y: 526,
+          maxBoost: 0.9,
+          selectedScale: 2.0,
+          lineId: 'ulleungLinkLine',
+          el: document.getElementById('islandUlleung'),
+          note: '경상북도 울릉군 · 경상북도교육청 관할'
+        },
+        {
+          key: 'dokdo',
+          label: '독도',
+          regionId: '15',
+          x: 648,
+          y: 539,
+          maxBoost: 1.25,
+          selectedScale: 2.45,
+          lineId: 'dokdoLinkLine',
+          el: document.getElementById('islandDokdo'),
+          note: '경상북도 울릉군 울릉읍 독도리 · 경상북도교육청 관할'
+        }
+      ];
+
+      const regionById = new Map(REGIONS.map((r) => [r.id, r]));
+      const gyeongbukRegion = regionById.get('15');
+
+      const mapStage = document.getElementById('koreaMapStage');
+      const koreaSvg = document.getElementById('koreaSvg');
+      const popover = document.getElementById('regionPopover');
+      const popoverTitle = document.getElementById('popoverTitle');
+      const popoverNote = document.getElementById('popoverNote');
+      const popoverLinks = document.getElementById('popoverLinks');
+      const popoverCloseBtn = document.getElementById('popoverCloseBtn');
+      const readoutTitle = document.getElementById('hoverReadoutTitle');
+      const readoutSub = document.getElementById('hoverReadoutSub');
+      const directoryGrid = document.getElementById('directoryGrid');
+      const openAllBtn = document.getElementById('openAllBtn');
+      const warnBanner = document.getElementById('popupWarnBanner');
+
+      const isFinePointer = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+      const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      let activePopoverRegion = null;
+      let activeIsland = null;
+      let openDropdownCard = null;
+      let rafId = 0;
+      let lastPointer = null;
+      const nodeEls = [];
+      const cardById = new Map();
+
+      function showWarnBanner(text) {
+        if (!text) {
+          warnBanner.classList.remove('is-show');
+          warnBanner.textContent = '';
+          return;
+        }
+        warnBanner.textContent = text;
+        warnBanner.classList.add('is-show');
+      }
+
+      function safeOpenUrls(urls) {
+        let opened = 0;
+        let blocked = 0;
+        urls.forEach((url) => {
+          const win = window.open(url, '_blank');
+          if (win) {
+            try { win.opener = null; } catch (_) {}
+            opened += 1;
+          } else {
+            blocked += 1;
+          }
+        });
+        return { opened, blocked, total: urls.length };
+      }
+
+      function getNodeElById(id) {
+        return nodeEls.find((el) => el.dataset.id === id) || null;
+      }
+
+      function setReadout(region, island = null) {
+        if (island) {
+          readoutTitle.textContent = `15. 경상북도교육청 (${island.label}${activeIsland && activeIsland.key === island.key ? ' 선택됨' : ''})`;
+          readoutSub.textContent = activeIsland && activeIsland.key === island.key
+            ? '팝오버에서 경북 채용공고 열기 또는 하단 목록으로 이동'
+            : `${island.label} 클릭 시 확대 및 경상북도교육청 선택`;
+          return;
+        }
+        if (!region) {
+          readoutTitle.textContent = '좁은 도시·울릉도·독도에 마우스를 가까이 대면 확대됩니다.';
+          readoutSub.textContent = '울릉도·독도 클릭 시 확대 및 경북 선택 · 인천·광주·세종은 링크 선택';
+          return;
+        }
+        readoutTitle.textContent = `${region.num}. ${region.name}`;
+        readoutSub.textContent = region.links.length > 1
+          ? `링크 ${region.links.length}개 · 클릭하여 개별 선택 또는 모두 열기`
+          : (region.id === '15'
+            ? '링크 1개 · 울릉도·독도 포함 (클릭 시 새 탭에서 열기)'
+            : '링크 1개 · 클릭 시 새 탭에서 열기');
+      }
+
+      function syncIslandLines(hoverIslandKey = '', gyeongbukHovered = false) {
+        ISLANDS.forEach((isl) => {
+          const lineEl = document.getElementById(isl.lineId);
+          if (!lineEl) return;
+          const isActive =
+            (activeIsland && activeIsland.key === isl.key) ||
+            hoverIslandKey === isl.key;
+          const isHint = gyeongbukHovered && !isActive;
+          lineEl.classList.toggle('is-active', isActive);
+          lineEl.classList.toggle('is-hint', isHint);
+        });
+      }
+
+      function clearCardHighlight() {
+        cardById.forEach((c) => c.classList.remove('is-linked-selected'));
+      }
+
+      function closePopover() {
+        activePopoverRegion = null;
+        activeIsland = null;
+        popover.classList.remove('is-open');
+        popoverNote.classList.remove('is-show');
+        popoverNote.textContent = '';
+
+        nodeEls.forEach((el) => {
+          el.classList.remove('is-pinned', 'is-linked-hover');
+        });
+        ISLANDS.forEach((isl) => {
+          isl.el.classList.remove('is-selected', 'is-near', 'is-linked-hover');
+          const inner = isl.el.querySelector('.island-zoom-inner');
+          if (inner) inner.style.setProperty('--island-scale', '1');
+        });
+        clearCardHighlight();
+        syncIslandLines('', false);
+
+        if (lastPointer) {
+          applyProximityScale(lastPointer.x, lastPointer.y);
+        } else {
+          resetVisualScales();
+        }
+      }
+
+      function closeAllDropdowns(restoreFocus = false) {
+        if (!openDropdownCard) return;
+        const trigger = openDropdownCard.querySelector('.dir-dd-trigger');
+        const menu = openDropdownCard.querySelector('.dir-dd-menu');
+        openDropdownCard.classList.remove('is-dd-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        if (menu) menu.classList.remove('is-open');
+        openDropdownCard = null;
+        if (restoreFocus && trigger) trigger.focus();
+      }
+
+      function positionPopoverNear(cx, cy, clearance = 18) {
+        const stageW = mapStage.clientWidth;
+        const stageH = mapStage.clientHeight;
+        const popW = popover.offsetWidth || 240;
+        const popH = popover.offsetHeight || 168;
+
+        let left = cx + clearance;
+        if (left + popW > stageW - 8) {
+          left = cx - popW - clearance;
+        }
+        left = Math.max(8, Math.min(stageW - popW - 8, left));
+
+        let top = cy - popH / 2;
+        top = Math.max(8, Math.min(stageH - popH - 8, top));
+
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+      }
+
+      function openPopoverForRegion(region, anchorEl) {
+        closeAllDropdowns();
+        activeIsland = null;
+        activePopoverRegion = region;
+
+        clearCardHighlight();
+        ISLANDS.forEach((isl) => {
+          isl.el.classList.remove('is-selected');
+          const inner = isl.el.querySelector('.island-zoom-inner');
+          if (inner) inner.style.setProperty('--island-scale', '1');
+        });
+        syncIslandLines('', false);
+
+        nodeEls.forEach((el) => {
+          el.classList.toggle('is-pinned', el.dataset.id === region.id);
+          el.classList.remove('is-linked-hover');
+        });
+
+        popoverTitle.textContent = `${region.num}. ${region.name}`;
+        popoverNote.classList.remove('is-show');
+        popoverNote.textContent = '';
+        popoverLinks.innerHTML = '';
+
+        region.links.forEach((lnk) => {
+          const a = document.createElement('a');
+          a.className = 'neo-btn white sm';
+          a.href = lnk.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = lnk.label;
+          popoverLinks.appendChild(a);
+        });
+
+        const bothBtn = document.createElement('button');
+        bothBtn.type = 'button';
+        bothBtn.className = 'neo-btn yellow sm';
+        bothBtn.textContent = `${region.short} ${region.links.length}개 모두 열기`;
+        bothBtn.addEventListener('click', () => {
+          const res = safeOpenUrls(region.links.map((l) => l.url));
+          if (res.blocked > 0) {
+            showWarnBanner(`브라우저 팝업 차단으로 ${res.total}개 중 ${res.opened}개만 열렸습니다. 주소창의 팝업 차단 설정에서 허용 후 다시 시도해 주세요.`);
+          } else {
+            showWarnBanner('');
+          }
+        });
+        popoverLinks.appendChild(bothBtn);
+
+        popover.classList.add('is-open');
+        positionPopoverNear(anchorEl.offsetLeft, anchorEl.offsetTop, 18);
+
+        if (lastPointer) {
+          applyProximityScale(lastPointer.x, lastPointer.y);
+        }
+      }
+
+      function selectIslandAsGyeongbuk(island) {
+        closeAllDropdowns();
+
+        // 같은 섬을 다시 누르면 선택 해제
+        if (activeIsland && activeIsland.key === island.key) {
+          closePopover();
+          return;
+        }
+
+        activeIsland = island;
+        activePopoverRegion = gyeongbukRegion;
+
+        // 다른 섬 초기화 후 클릭한 섬만 확대 애니메이션 재실행
+        ISLANDS.forEach((isl) => {
+          const inner = isl.el.querySelector('.island-zoom-inner');
+          isl.el.classList.remove('is-selected', 'is-near', 'is-linked-hover');
+          if (inner) inner.style.setProperty('--island-scale', '1');
+        });
+        void island.el.getBoundingClientRect();
+        island.el.classList.add('is-selected');
+
+        // 지도 위 15 경북 버튼 선택 처리
+        nodeEls.forEach((el) => {
+          const isGb = el.dataset.id === '15';
+          el.classList.toggle('is-pinned', isGb);
+          el.classList.remove('is-linked-hover');
+          if (isGb) {
+            el.style.setProperty('--node-scale', '1.22');
+            el.style.zIndex = '60';
+          }
+        });
+
+        // 하단 목록의 15. 경상북도교육청 카드 강조
+        clearCardHighlight();
+        const gbCard = cardById.get('15');
+        if (gbCard) gbCard.classList.add('is-linked-selected');
+
+        syncIslandLines(island.key, false);
+        setReadout(gyeongbukRegion, island);
+
+        // 팝오버 구성
+        popoverTitle.textContent = `15. 경상북도교육청 (${island.label})`;
+        popoverNote.textContent = island.note;
+        popoverNote.classList.add('is-show');
+        popoverLinks.innerHTML = '';
+
+        const openGbLink = document.createElement('a');
+        openGbLink.className = 'neo-btn yellow sm';
+        openGbLink.href = gyeongbukRegion.links[0].url;
+        openGbLink.target = '_blank';
+        openGbLink.rel = 'noopener noreferrer';
+        openGbLink.textContent = '경상북도교육청 채용공고 열기 ↗';
+        popoverLinks.appendChild(openGbLink);
+
+        const scrollListBtn = document.createElement('button');
+        scrollListBtn.type = 'button';
+        scrollListBtn.className = 'neo-btn white sm';
+        scrollListBtn.textContent = '하단 목록에서 경북 보기';
+        scrollListBtn.addEventListener('click', () => {
+          const targetCard = cardById.get('15');
+          if (!targetCard) return;
+          closePopover();
+          targetCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          targetCard.classList.remove('is-flash');
+          void targetCard.offsetWidth;
+          targetCard.classList.add('is-flash');
+          setTimeout(() => targetCard.classList.remove('is-flash'), 1900);
+        });
+        popoverLinks.appendChild(scrollListBtn);
+
+        popover.classList.add('is-open');
+
+        const stageW = mapStage.clientWidth;
+        const stageH = mapStage.clientHeight;
+        const anchorX = ((island.x - VB_X) / VB_W) * stageW;
+        const anchorY = ((island.y - VB_Y) / VB_H) * stageH;
+        positionPopoverNear(anchorX, anchorY, 34);
+      }
+
+      function bindIslandEvents() {
+        ISLANDS.forEach((island) => {
+          island.el.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            selectIslandAsGyeongbuk(island);
+          });
+
+          island.el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              selectIslandAsGyeongbuk(island);
+            }
+          });
+
+          island.el.addEventListener('mouseenter', () => {
+            const gbNode = getNodeElById('15');
+            if (!activeIsland || activeIsland.key !== island.key) {
+              if (!isFinePointer || reduceMotion) {
+                const inner = island.el.querySelector('.island-zoom-inner');
+                if (inner) inner.style.setProperty('--island-scale', island.key === 'dokdo' ? '1.9' : '1.6');
+              }
+              island.el.classList.add('is-near');
+            }
+            if (gbNode && !gbNode.classList.contains('is-pinned')) {
+              gbNode.classList.add('is-linked-hover');
+              gbNode.style.setProperty('--node-scale', '1.16');
+            }
+            syncIslandLines(island.key, false);
+            setReadout(gyeongbukRegion, island);
+          });
+
+          island.el.addEventListener('mouseleave', () => {
+            if (activeIsland && activeIsland.key === island.key) return;
+            if (!isFinePointer || reduceMotion) {
+              const inner = island.el.querySelector('.island-zoom-inner');
+              if (inner) inner.style.setProperty('--island-scale', '1');
+              island.el.classList.remove('is-near');
+            }
+            const gbNode = getNodeElById('15');
+            if (gbNode && !activeIsland) {
+              gbNode.classList.remove('is-linked-hover');
+              gbNode.style.setProperty('--node-scale', '1');
+            }
+            if (!activeIsland) {
+              syncIslandLines('', false);
+            } else {
+              syncIslandLines(activeIsland.key, false);
+            }
+          });
+
+          island.el.addEventListener('focus', () => {
+            const inner = island.el.querySelector('.island-zoom-inner');
+            if (inner && (!activeIsland || activeIsland.key !== island.key)) {
+              inner.style.setProperty('--island-scale', String(island.selectedScale * 0.85));
+            }
+            island.el.classList.add('is-near');
+            const gbNode = getNodeElById('15');
+            if (gbNode && !gbNode.classList.contains('is-pinned')) {
+              gbNode.classList.add('is-linked-hover');
+              gbNode.style.setProperty('--node-scale', '1.16');
+            }
+            syncIslandLines(island.key, false);
+            setReadout(gyeongbukRegion, island);
+          });
+
+          island.el.addEventListener('blur', () => {
+            if (activeIsland && activeIsland.key === island.key) return;
+            const inner = island.el.querySelector('.island-zoom-inner');
+            if (inner) inner.style.setProperty('--island-scale', '1');
+            island.el.classList.remove('is-near');
+            const gbNode = getNodeElById('15');
+            if (gbNode && !activeIsland) {
+              gbNode.classList.remove('is-linked-hover');
+              gbNode.style.setProperty('--node-scale', '1');
+            }
+            syncIslandLines(activeIsland ? activeIsland.key : '', false);
+          });
+        });
+      }
+
+      function renderMapNodes() {
+        REGIONS.forEach((region) => {
+          const hasMulti = region.links.length > 1;
+          const el = document.createElement(hasMulti ? 'button' : 'a');
+          el.className = `map-node${region.narrow ? ' is-narrow' : ''}${hasMulti ? ' has-multi' : ''}`;
+          el.dataset.id = region.id;
+          el.dataset.narrow = region.narrow ? 'true' : 'false';
+
+          const leftPct = ((region.x - VB_X) / VB_W) * 100;
+          const topPct = ((region.y - VB_Y) / VB_H) * 100;
+          el.style.left = `${leftPct}%`;
+          el.style.top = `${topPct}%`;
+
+          if (hasMulti) {
+            el.type = 'button';
+            el.setAttribute('aria-haspopup', 'dialog');
+            el.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              if (activePopoverRegion && activePopoverRegion.id === region.id && !activeIsland) {
+                closePopover();
+              } else {
+                openPopoverForRegion(region, el);
+              }
+            });
+          } else {
+            el.href = region.links[0].url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+          }
+
+          el.title = `${region.num}. ${region.name}`;
+          el.setAttribute('aria-label', `${region.num}. ${region.name} (링크 ${region.links.length}개)`);
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'map-node-num';
+          numSpan.textContent = region.num;
+          el.appendChild(numSpan);
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = region.short;
+          el.appendChild(labelSpan);
+
+          if (hasMulti) {
+            const badge = document.createElement('span');
+            badge.className = 'map-node-badge';
+            badge.textContent = String(region.links.length);
+            el.appendChild(badge);
+          }
+
+          el.addEventListener('mouseenter', () => {
+            setReadout(region);
+            if (!isFinePointer || reduceMotion) {
+              el.style.setProperty('--node-scale', region.narrow ? '1.3' : '1.1');
+            }
+            if (region.id === '15') {
+              ISLANDS.forEach((isl) => isl.el.classList.add('is-linked-hover'));
+              syncIslandLines(activeIsland ? activeIsland.key : '', true);
+            }
+          });
+
+          el.addEventListener('mouseleave', () => {
+            if (region.id === '15') {
+              ISLANDS.forEach((isl) => isl.el.classList.remove('is-linked-hover'));
+              syncIslandLines(activeIsland ? activeIsland.key : '', false);
+            }
+          });
+
+          el.addEventListener('focus', () => {
+            setReadout(region);
+            el.style.setProperty('--node-scale', region.narrow ? '1.42' : '1.14');
+            el.style.zIndex = '45';
+            el.classList.add('is-near');
+            if (region.id === '15') {
+              ISLANDS.forEach((isl) => isl.el.classList.add('is-linked-hover'));
+              syncIslandLines(activeIsland ? activeIsland.key : '', true);
+            }
+          });
+
+          el.addEventListener('blur', () => {
+            if (!activePopoverRegion || activePopoverRegion.id !== region.id) {
+              el.style.setProperty('--node-scale', '1');
+              el.style.zIndex = region.narrow ? '6' : '3';
+              el.classList.remove('is-near');
+            }
+            if (region.id === '15') {
+              ISLANDS.forEach((isl) => isl.el.classList.remove('is-linked-hover'));
+              syncIslandLines(activeIsland ? activeIsland.key : '', false);
+            }
+          });
+
+          mapStage.appendChild(el);
+          nodeEls.push(el);
+        });
+      }
+
+      function renderDirectory() {
+        const allItems = [COMMON_ENTRY, ...REGIONS];
+        allItems.forEach((item) => {
+          const hasMulti = item.links.length > 1;
+          const card = document.createElement('article');
+          card.className = `dir-card${item.id === '0' || hasMulti ? ' is-accent' : ''}`;
+          card.dataset.id = item.id;
+          cardById.set(item.id, card);
+
+          const head = document.createElement('div');
+          head.className = 'dir-card-head';
+
+          const title = document.createElement('span');
+          title.textContent = `${item.num}. ${item.name}`;
+          head.appendChild(title);
+
+          const count = document.createElement('span');
+          count.className = 'dir-count';
+          count.textContent = `${item.links.length}개`;
+          head.appendChild(count);
+
+          const body = document.createElement('div');
+          body.className = 'dir-card-body';
+
+          if (item.subnote) {
+            const sub = document.createElement('div');
+            sub.className = 'dir-subnote';
+            sub.textContent = item.subnote;
+            body.appendChild(sub);
+          }
+
+          if (!hasMulti) {
+            const a = document.createElement('a');
+            a.className = 'dir-link';
+            a.href = item.links[0].url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = item.links[0].label;
+            body.appendChild(a);
+          } else {
+            const ddWrap = document.createElement('div');
+            ddWrap.className = 'dir-dropdown';
+
+            const menuId = `dir-dd-menu-${item.id}`;
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'dir-link dir-dd-trigger';
+            trigger.setAttribute('aria-haspopup', 'menu');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute('aria-controls', menuId);
+
+            const triggerLabel = document.createElement('span');
+            triggerLabel.textContent = `채용공고 열기 (${item.links.length})`;
+            const arrow = document.createElement('span');
+            arrow.className = 'dd-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '▼';
+
+            trigger.appendChild(triggerLabel);
+            trigger.appendChild(arrow);
+
+            const menu = document.createElement('div');
+            menu.id = menuId;
+            menu.className = 'dir-dd-menu';
+            menu.setAttribute('role', 'menu');
+
+            item.links.forEach((lnk) => {
+              const a = document.createElement('a');
+              a.className = 'dir-dd-item';
+              a.setAttribute('role', 'menuitem');
+              a.href = lnk.url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+
+              const lbl = document.createElement('span');
+              lbl.textContent = lnk.label;
+              const ext = document.createElement('span');
+              ext.setAttribute('aria-hidden', 'true');
+              ext.textContent = '↗';
+
+              a.appendChild(lbl);
+              a.appendChild(ext);
+              a.addEventListener('click', () => {
+                closeAllDropdowns();
+              });
+              menu.appendChild(a);
+            });
+
+            const openBothBtn = document.createElement('button');
+            openBothBtn.type = 'button';
+            openBothBtn.className = 'dir-dd-item dir-dd-all';
+            openBothBtn.setAttribute('role', 'menuitem');
+            openBothBtn.textContent = `${item.links.length}개 모두 열기`;
+            openBothBtn.addEventListener('click', () => {
+              const res = safeOpenUrls(item.links.map((l) => l.url));
+              if (res.blocked > 0) {
+                showWarnBanner(`브라우저 팝업 차단으로 ${res.total}개 중 ${res.opened}개만 열렸습니다. 주소창의 팝업 차단 설정에서 허용 후 다시 시도해 주세요.`);
+              } else {
+                showWarnBanner('');
+              }
+              closeAllDropdowns();
+            });
+            menu.appendChild(openBothBtn);
+
+            trigger.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const isSame = openDropdownCard === card;
+              closePopover();
+              closeAllDropdowns();
+              if (!isSame) {
+                card.classList.add('is-dd-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                menu.classList.add('is-open');
+                openDropdownCard = card;
+              }
+            });
+
+            ddWrap.appendChild(trigger);
+            ddWrap.appendChild(menu);
+            body.appendChild(ddWrap);
+          }
+
+          card.appendChild(head);
+          card.appendChild(body);
+          directoryGrid.appendChild(card);
+        });
+      }
+
+      function resetVisualScales() {
+        nodeEls.forEach((el) => {
+          const isNarrow = el.dataset.narrow === 'true';
+          if (activePopoverRegion && el.dataset.id === activePopoverRegion.id) {
+            el.style.setProperty('--node-scale', activeIsland ? '1.22' : '1.32');
+            el.style.zIndex = '60';
+            el.classList.add('is-near');
+            el.classList.remove('is-linked-hover');
+            return;
+          }
+          el.style.setProperty('--node-scale', '1');
+          el.style.zIndex = isNarrow ? '6' : '3';
+          el.classList.remove('is-near', 'is-linked-hover');
+        });
+
+        ISLANDS.forEach((isl) => {
+          if (activeIsland && activeIsland.key === isl.key) return;
+          const inner = isl.el.querySelector('.island-zoom-inner');
+          if (inner) inner.style.setProperty('--island-scale', '1');
+          isl.el.classList.remove('is-near');
+        });
+        syncIslandLines(activeIsland ? activeIsland.key : '', false);
+      }
+
+      function applyProximityScale(clientX, clientY) {
+        if (!isFinePointer || reduceMotion) return;
+        const stageRect = mapStage.getBoundingClientRect();
+        const svgRect = koreaSvg.getBoundingClientRect();
+        const scaleX = svgRect.width / VB_W;
+        const scaleY = svgRect.height / VB_H;
+
+        const narrowRadius = Math.max(96, Math.min(138, stageRect.width * 0.21));
+        const wideRadius = Math.max(66, Math.min(92, stageRect.width * 0.14));
+        const islandRadius = Math.max(54, Math.min(76, stageRect.width * 0.11));
+
+        let closestRegion = null;
+        let closestDist = Infinity;
+        let closestIsland = null;
+        let closestIslandDist = Infinity;
+
+        ISLANDS.forEach((isl) => {
+          if (activeIsland && activeIsland.key === isl.key) {
+            isl.el.classList.remove('is-near');
+            return;
+          }
+          const ix = svgRect.left + (isl.x - VB_X) * scaleX;
+          const iy = svgRect.top + (isl.y - VB_Y) * scaleY;
+          const dist = Math.hypot(clientX - ix, clientY - iy);
+          const inner = isl.el.querySelector('.island-zoom-inner');
+
+          if (dist < islandRadius) {
+            const t = 1 - dist / islandRadius;
+            const eased = t * t * (3 - 2 * t);
+            const s = 1 + eased * isl.maxBoost;
+            if (inner) inner.style.setProperty('--island-scale', s.toFixed(3));
+            isl.el.classList.toggle('is-near', eased > 0.18);
+            if (dist < Math.min(46, islandRadius * 0.72) && dist < closestIslandDist) {
+              closestIslandDist = dist;
+              closestIsland = isl;
+            }
+          } else {
+            if (inner) inner.style.setProperty('--island-scale', '1');
+            isl.el.classList.remove('is-near');
+          }
+        });
+
+        nodeEls.forEach((el, idx) => {
+          const region = REGIONS[idx];
+          const cx = stageRect.left + el.offsetLeft;
+          const cy = stageRect.top + el.offsetTop;
+          const dist = Math.hypot(clientX - cx, clientY - cy);
+
+          if (dist < (region.narrow ? 56 : 48) && dist < closestDist) {
+            closestDist = dist;
+            closestRegion = region;
+          }
+
+          if (activePopoverRegion && activePopoverRegion.id === region.id) {
+            el.style.setProperty('--node-scale', activeIsland ? '1.22' : '1.32');
+            el.style.zIndex = '60';
+            el.classList.add('is-near');
+            el.classList.remove('is-linked-hover');
+            return;
+          }
+
+          if (closestIsland && region.id === '15') {
+            el.style.setProperty('--node-scale', '1.16');
+            el.style.zIndex = '35';
+            el.classList.add('is-linked-hover');
+            return;
+          }
+          el.classList.remove('is-linked-hover');
+
+          const radius = region.narrow ? narrowRadius : wideRadius;
+          const maxBoost = region.narrow ? 0.56 : 0.16;
+
+          if (dist < radius) {
+            const t = 1 - dist / radius;
+            const eased = t * t * (3 - 2 * t);
+            const scale = 1 + eased * maxBoost;
+            el.style.setProperty('--node-scale', scale.toFixed(3));
+            el.style.zIndex = String(10 + Math.round(eased * 35));
+            el.classList.toggle('is-near', eased > 0.2);
+          } else {
+            el.style.setProperty('--node-scale', '1');
+            el.style.zIndex = region.narrow ? '6' : '3';
+            el.classList.remove('is-near');
+          }
+        });
+
+        const hoverGb = !!(closestRegion && closestRegion.id === '15');
+        syncIslandLines(closestIsland ? closestIsland.key : (activeIsland ? activeIsland.key : ''), hoverGb);
+
+        if (closestIsland) {
+          setReadout(gyeongbukRegion, closestIsland);
+        } else if (activeIsland && !closestRegion) {
+          setReadout(gyeongbukRegion, activeIsland);
+        } else {
+          setReadout(closestRegion || activePopoverRegion);
+        }
+      }
+
+      mapStage.addEventListener('pointermove', (ev) => {
+        if (ev.pointerType && ev.pointerType !== 'mouse' && ev.pointerType !== 'pen') return;
+        lastPointer = { x: ev.clientX, y: ev.clientY };
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          if (lastPointer) applyProximityScale(lastPointer.x, lastPointer.y);
+        });
+      });
+
+      mapStage.addEventListener('pointerleave', () => {
+        lastPointer = null;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        resetVisualScales();
+        if (activeIsland) {
+          setReadout(gyeongbukRegion, activeIsland);
+        } else if (!activePopoverRegion) {
+          setReadout(null);
+        }
+      });
+
+      popoverCloseBtn.addEventListener('click', closePopover);
+
+      document.addEventListener('click', (ev) => {
+        const inPopover = popover.contains(ev.target);
+        const inMapNode = ev.target.closest && ev.target.closest('.map-node');
+        const inIsland = ev.target.closest && ev.target.closest('.island-node');
+        if ((activePopoverRegion || activeIsland) && !inPopover && !inMapNode && !inIsland) {
+          closePopover();
+        }
+        if (openDropdownCard && !openDropdownCard.contains(ev.target)) {
+          closeAllDropdowns();
+        }
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          if (activePopoverRegion || activeIsland) closePopover();
+          if (openDropdownCard) closeAllDropdowns(true);
+        }
+      });
+
+      openAllBtn.addEventListener('click', () => {
+        closePopover();
+        closeAllDropdowns();
+        const allUrls = [];
+        COMMON_ENTRY.links.forEach((l) => allUrls.push(l.url));
+        REGIONS.forEach((r) => r.links.forEach((l) => allUrls.push(l.url)));
+
+        const res = safeOpenUrls(allUrls);
+        if (res.blocked > 0) {
+          showWarnBanner(
+            `브라우저 팝업 차단으로 전체 ${res.total}개 중 ${res.opened}개만 열렸습니다. 주소창 오른쪽의 팝업 차단 아이콘에서 '항상 허용'으로 바꾼 뒤 다시 눌러주세요.`
+          );
+        } else {
+          showWarnBanner('');
+        }
+      });
+
+      renderMapNodes();
+      bindIslandEvents();
+      renderDirectory();
+    })();
+  </script>
+</body>
+</html>
